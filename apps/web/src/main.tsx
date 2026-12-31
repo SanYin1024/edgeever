@@ -122,7 +122,6 @@ const mountApp = (queryClient: QueryClient) => {
 };
 
 const bootstrap = async () => {
-  initializeTheme();
   const generation = beginAppBootstrap();
   const queryClient = new QueryClient({
     defaultOptions: {

@@ -342,7 +342,6 @@ export const WorkspaceApp = ({
     pendingQuickSwitcherMemoIdRef,
     syncSummaryTotal: queuedSync.syncSummary.total,
     syncSummaryError: queuedSync.syncSummary.error,
-    syncAutoRetryBlocked: queuedSync.syncAutoRetryBlocked,
     runQueuedSync: queuedSync.runQueuedSync,
     setSyncSummary: queuedSync.setSyncSummary,
     setIsOnline,

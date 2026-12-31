@@ -59,6 +59,7 @@ const VideoPlaybackSurface = ({
   const labels = copy[resolvedLocale];
   const catalog = getMobileCatalog(resolvedLocale);
   const [status, setStatus] = useState<VideoPlayerStatus>("loading");
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   const player = useVideoPlayer(
     {
@@ -75,13 +76,19 @@ const VideoPlaybackSurface = ({
 
   useEffect(() => {
     setStatus(player.status);
+    setPlaybackError(null);
     const subscription = player.addListener("statusChange", (event) => {
       setStatus(event.status);
+      if (event.status === "error") {
+        setPlaybackError(event.error?.message || catalog.videoPlayer.unavailable);
+      } else {
+        setPlaybackError(null);
+      }
     });
     return () => {
       subscription.remove();
     };
-  }, [player]);
+  }, [catalog.videoPlayer.unavailable, player]);
 
   useEffect(() => {
     if (paused) {
@@ -93,6 +100,9 @@ const VideoPlaybackSurface = ({
     return (
       <View style={styles.centerState}>
         <Text style={styles.errorText}>{catalog.videoPlayer.unavailable}</Text>
+        {playbackError && playbackError !== catalog.videoPlayer.unavailable ? (
+          <Text numberOfLines={3} style={styles.errorDetailText}>{playbackError}</Text>
+        ) : null}
         <View style={styles.errorActions}>
           <Pressable onPress={onRetry} style={styles.primaryButton}>
             <Text style={styles.primaryButtonText}>{labels.retry}</Text>
@@ -314,6 +324,12 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     textAlign: "center",
     lineHeight: 22,
+  },
+  errorDetailText: {
+    color: "#94a3b8",
+    fontSize: 12,
+    textAlign: "center",
+    lineHeight: 18,
   },
   errorActions: {
     flexDirection: "row",

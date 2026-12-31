@@ -3,7 +3,6 @@ import { useQuery, type QueryClient } from "@tanstack/react-query";
 import type { PluginNotificationInput, PluginPanelOpenOptions } from "@edgeever/plugin-api";
 import { api, getOrCreateClientDeviceId } from "@/lib/api";
 import { isBrowserOffline } from "@/lib/network-status";
-import { guardedPollInterval } from "@/lib/poll-guard";
 import { createPluginAiAdapter, formatPluginLocalAgentError } from "@/lib/plugins/plugin-ai-adapter";
 import { createPluginCatalogAdapter } from "@/lib/plugins/plugin-catalog-sync";
 import { EdgeEverPluginHost, type RegisteredPluginPanel, type RegisteredPluginSidebarView } from "@/lib/plugins/plugin-host";
@@ -203,9 +202,7 @@ export const useWorkspacePluginHost = ({
     queryKey: ["scheduled-tasks", scheduledTaskDeviceId],
     queryFn: () => api.listScheduledTasks(scheduledTaskDeviceId ?? undefined),
     enabled: Boolean(scheduledTaskDeviceId && pluginHostReady),
-    staleTime: 60_000,
-    refetchInterval: (query) => guardedPollInterval(5 * 60_000, query.state.error),
-    retry: false,
+    refetchInterval: 60_000,
   });
 
   const runningScheduledTaskIdsRef = useRef(new Set<string>());

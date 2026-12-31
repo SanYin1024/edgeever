@@ -892,41 +892,11 @@
   "clipEditorFailed": {
     "message": "Could not open the clip editor."
   },
-  "connectionTitle": {
-    "message": "Connection"
-  },
-  "connectionModeCloud": {
-    "message": "EdgeEver"
-  },
-  "connectionModeSelfHosted": {
-    "message": "Self-hosted"
-  },
-  "connectionModeActive": {
-    "message": "Active"
+  "quickSignInTitle": {
+    "message": "Quick sign-in"
   },
   "quickSignInDescription": {
-    "message": "Sign in with your EdgeEver account to connect automatically — no API token required."
-  },
-  "selfHostedDescription": {
-    "message": "Connect to your own EdgeEver instance using its URL and an API token."
-  },
-  "switchToCloudHint": {
-    "message": "Currently connected to a self-hosted instance. Signing in to EdgeEver will replace it."
-  },
-  "switchToSelfHostedHint": {
-    "message": "Currently connected to EdgeEver. Saving these settings will switch to your self-hosted instance."
-  },
-  "switchAndSave": {
-    "message": "Save & switch"
-  },
-  "disconnectInstance": {
-    "message": "Disconnect"
-  },
-  "instanceDisconnected": {
-    "message": "Disconnected from self-hosted instance."
-  },
-  "preferencesTitle": {
-    "message": "Clipping preferences"
+    "message": "Sign in to automatically fill your workspace URL and token."
   },
   "continueWithGoogle": {
     "message": "Continue with Google"
@@ -937,17 +907,20 @@
   "continueWithGitHub": {
     "message": "Continue with GitHub"
   },
+  "orSelfHosted": {
+    "message": "or configure a self-hosted instance manually"
+  },
   "quickSignInFailed": {
     "message": "Sign-in did not complete. Please try again."
   },
   "cloudConnected": {
-    "message": "Connected to EdgeEver"
+    "message": "Connected to EdgeEver Cloud"
   },
   "disconnectCloud": {
     "message": "Sign out"
   },
   "cloudDisconnected": {
-    "message": "Signed out of EdgeEver."
+    "message": "Signed out of EdgeEver Cloud."
   },
   "openSettingsToSignIn": {
     "message": "Open settings to sign in"
@@ -956,12 +929,12 @@
     "message": "Session expired. Open settings to sign in again."
   },
   "workspaceSuspendedError": {
-    "message": "Workspace is paused. Check your EdgeEver account status."
+    "message": "Workspace is paused. Check your EdgeEver Cloud account status."
   },
   "workspaceReadOnlyError": {
     "message": "Workspace is in read-only mode. New clips cannot be saved right now."
   },
   "storageQuotaExceededError": {
-    "message": "Storage quota reached. Free up space or upgrade your plan."
+    "message": "Cloud storage quota reached. Free up space or upgrade your plan."
   }
 }

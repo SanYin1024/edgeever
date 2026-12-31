@@ -215,7 +215,7 @@ const SharedDocument = ({
         <ReadOnlyX6Diagram
           diagram={body.diagram}
           locale={locale}
-          theme={resolvedTheme}
+          theme={site ? resolvedTheme : "light"}
           controls={site}
           resourceBasePath={resourceBasePath}
         />
@@ -351,7 +351,7 @@ export const PublicSharePage = ({ rawContent = false }: { rawContent?: boolean }
 
   if (showRawContent) {
     return (
-      <main className="min-h-[100dvh] bg-card">
+      <main className="min-h-[100dvh] bg-white">
         <pre className="m-2 whitespace-pre-wrap break-words font-mono text-sm leading-6 text-slate-900">{publicShareMarkdown(share.title, share.contentMarkdown)}</pre>
       </main>
     );
